@@ -22,6 +22,12 @@ jobs:
         run: |
           mkdir -p out
           { sw_vers; sysctl -n machdep.cpu.brand_string; echo "AppleFontSmoothing: $(defaults -currentHost read -g AppleFontSmoothing 2>&1 | tail -1) / $(defaults read -g AppleFontSmoothing 2>&1 | tail -1)"; } | tee out/system.txt
+      - name: Height sweep
+        run: |
+          ./fetch-extra.sh
+          for w in 400 700; do for f in Geist,GeistMono,Inter,JetBrainsMono Roboto,NotoSans,OpenSans,Lora EBGaramond,FiraCode,DMSans,Montserrat; do
+            node render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "out/heights/$w-${f%%,*}" --spec spec-heights.json --scales 1 --kinds grid --weights $w --fonts $f
+          done; done
       - name: CoreText
         run: swiftc -O coretext.swift -o /tmp/ct && /tmp/ct out/coretext | tee -a out/system.txt
       - name: Chrome
