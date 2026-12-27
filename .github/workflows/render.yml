@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -26,6 +26,8 @@ jobs:
         run: swiftc -O coretext.swift -o /tmp/ct && /tmp/ct out/coretext | tee -a out/system.txt
       - name: Chrome
         run: node render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" out/chrome
+      - name: Text colour sweep
+        run: node render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" out/sweep --scales 1 --kinds grid --themes "$(node -p 'Object.keys(require("./spec.json").sweep).join()')"
       - name: Smoothing levels
         run: |
           for v in 0 1 2 3; do

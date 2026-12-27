@@ -11,6 +11,8 @@ const [browser, out, ...rest] = process.argv.slice(2);
 const opt = (k, d) => (rest.includes(k) ? rest[rest.indexOf(k) + 1] : d);
 const spec = JSON.parse(readFileSync(join(root, "spec.json"), "utf8"));
 const scales = opt("--scales", "1,2").split(",").map(Number);
+spec.sweep ??= {};
+const all = { ...spec.themes, ...spec.sweep };
 const themes = opt("--themes", Object.keys(spec.themes).join(",")).split(",");
 const port = Number(opt("--port", "9333"));
 mkdirSync(out, { recursive: true });
@@ -60,8 +62,8 @@ try {
   await send("Page.enable");
   const { product } = await send("Browser.getVersion");
   writeFileSync(join(out, "browser.txt"), product + "\n");
-  for (const t of themes) for (const sm of ["auto", "antialiased"]) for (const kind of ["grid", "prose"]) {
-    const [fg, bg] = spec.themes[t];
+  for (const t of themes) for (const sm of ["auto", "antialiased"]) for (const kind of opt("--kinds", "grid,prose").split(",")) {
+    const [fg, bg] = all[t];
     const file = join(tmp, "page.html");
     writeFileSync(file, (kind === "grid" ? grid : prose)(fg, bg, sm));
     for (const scale of scales) {

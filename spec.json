@@ -10,5 +10,20 @@
     "ink-paper": ["#1a1a1a", "#ffffff"],
     "soft-dark": ["#e6e6e6", "#24272e"],
     "white-blue": ["#ffffff", "#49659e"]
+  },
+  "sweep": {
+    "gray30": ["#303030", "#ffffff"],
+    "gray48": ["#484848", "#ffffff"],
+    "gray60": ["#606060", "#ffffff"],
+    "gray70": ["#707070", "#ffffff"],
+    "gray80": ["#808080", "#000000"],
+    "gray90": ["#909090", "#000000"],
+    "graya0": ["#a0a0a0", "#000000"],
+    "grayb8": ["#b8b8b8", "#000000"],
+    "grayd0": ["#d0d0d0", "#000000"],
+    "red": ["#e01b24", "#ffffff"],
+    "blue": ["#1a5fb4", "#ffffff"],
+    "green": ["#26a269", "#ffffff"],
+    "cyan-dark": ["#7dcfff", "#1a1b26"]
   }
 }
