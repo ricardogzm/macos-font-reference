@@ -28,7 +28,7 @@ for scale in [1, 2] {
   for (theme, c) in spec.themes {
     for smooth in [true, false] {
       let ctx = CGContext(data: nil, width: W * scale, height: H * scale, bitsPerComponent: 8, bytesPerRow: 0, space: srgb,
-                          bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Host.rawValue)!
+                          bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
       ctx.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
       ctx.setFillColor(color(c[1])); ctx.fill(CGRect(x: 0, y: 0, width: W, height: H))
       ctx.setFillColor(color(c[0]))
