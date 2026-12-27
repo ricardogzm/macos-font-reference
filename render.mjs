@@ -43,6 +43,14 @@ function prose(fg, bg, sm) {
   return `<!doctype html><meta charset=utf8><style>${css(fg, bg, sm)} p{margin:0 0 0 12px;white-space:nowrap}</style>${b}`;
 }
 
+// One row of text per colour (spec-colors.json), on white and on black.
+function colors(fg, bg, sm) {
+  const s = JSON.parse(readFileSync(join(root, "spec-colors.json"), "utf8"));
+  let b = "";
+  s.colors.forEach((k, r) => [...s.glyphs].forEach((g, c) => { b += `<i style="color:${k};left:${c * s.cell + s.originX}px;top:${r * s.cell}px">${esc(g)}</i>`; }));
+  return `<!doctype html><meta charset=utf8><style>${css(fg, bg, sm)} i{position:absolute;font:400 ${s.size}px/${s.cell}px 'T-${s.font}';white-space:pre}</style>${b}`;
+}
+
 const tmp = mkdtempSync(join(tmpdir(), "fr-"));
 const proc = spawn(browser, ["--headless=new", "--no-first-run", "--no-default-browser-check", "--disable-extensions",
   "--hide-scrollbars", "--force-color-profile=srgb", "--allow-file-access-from-files", `--user-data-dir=${join(tmp, "p")}`,
@@ -68,9 +76,9 @@ try {
   for (const t of themes) for (const sm of ["auto", "antialiased"]) for (const kind of opt("--kinds", "grid,prose").split(",")) {
     const [fg, bg] = all[t];
     const file = join(tmp, "page.html");
-    writeFileSync(file, (kind === "grid" ? grid : prose)(fg, bg, sm));
+    writeFileSync(file, ({ grid, prose, colors })[kind](fg, bg, sm));
     for (const scale of scales) {
-      const [w, h] = kind === "grid" ? [W, H] : [900, 24 * 24];
+      const [w, h] = kind === "grid" ? [W, H] : kind === "colors" ? [384, 2400] : [900, 24 * 24];
       await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: scale, mobile: false });
       const p = new Promise((r) => (loaded = r));
       await send("Page.navigate", { url: pathToFileURL(resolve(file)).href });

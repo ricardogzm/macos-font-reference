@@ -22,6 +22,8 @@ jobs:
         run: |
           mkdir -p out
           { sw_vers; sysctl -n machdep.cpu.brand_string; echo "AppleFontSmoothing: $(defaults -currentHost read -g AppleFontSmoothing 2>&1 | tail -1) / $(defaults read -g AppleFontSmoothing 2>&1 | tail -1)"; } | tee out/system.txt
+      - name: Colour rows
+        run: node render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" out/colors --scales 1 --kinds colors --themes black-white,white-black
       - name: Height sweep
         run: |
           ./fetch-extra.sh
