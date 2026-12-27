@@ -1,0 +1,40 @@
+name: render
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Record the system
+        run: |
+          mkdir -p out
+          { sw_vers; sysctl -n machdep.cpu.brand_string; echo "AppleFontSmoothing: $(defaults -currentHost read -g AppleFontSmoothing 2>&1 | tail -1) / $(defaults read -g AppleFontSmoothing 2>&1 | tail -1)"; } | tee out/system.txt
+      - name: CoreText
+        run: swiftc -O coretext.swift -o /tmp/ct && /tmp/ct out/coretext | tee -a out/system.txt
+      - name: Chrome
+        run: node render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" out/chrome
+      - name: Smoothing levels
+        run: |
+          for v in 0 1 2 3; do
+            defaults -currentHost write -g AppleFontSmoothing -int $v
+            /tmp/ct out/coretext-afs$v
+            node render.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" out/chrome-afs$v --scales 1 --themes black-white,white-black
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.os }}
+          path: out

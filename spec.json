@@ -1,0 +1,14 @@
+{
+  "cell": 32, "originX": 5, "baseline": 23,
+  "glyphs": "HIlnmoaegsvwkxzEFTLOSRB0123568tfrdbpquycij.,:;/(&@",
+  "sizes": [11, 12, 13, 14, 15, 16, 18, 20, 24],
+  "weights": [400, 700],
+  "fonts": ["Geist", "GeistMono", "Inter", "JetBrainsMono", "SourceSerif4"],
+  "themes": {
+    "black-white": ["#000000", "#ffffff"],
+    "white-black": ["#ffffff", "#000000"],
+    "ink-paper": ["#1a1a1a", "#ffffff"],
+    "soft-dark": ["#e6e6e6", "#24272e"],
+    "white-blue": ["#ffffff", "#49659e"]
+  }
+}
