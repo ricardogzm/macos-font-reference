@@ -11,3 +11,4 @@ g 'ebgaramond/EBGaramond%5Bwght%5D.ttf' EBGaramond
 g 'firacode/FiraCode%5Bwght%5D.ttf' FiraCode
 g 'dmsans/DMSans%5Bopsz,wght%5D.ttf' DMSans
 g 'montserrat/Montserrat%5Bwght%5D.ttf' Montserrat
+curl -fsSL --retry 3 https://raw.githubusercontent.com/vercel/geist-font/d07fbc10040381664adb11ca590ba9402ee1914c/fonts/Geist/otf/Geist-Regular.otf -o extra/GeistOTF.ttf
